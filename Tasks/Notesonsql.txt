@@ -1,0 +1,763 @@
+Introduction to SQL & Databases
+
+What is a Database?
+•	A database is an organized collection of data stored electronically.
+Example: A school database stores students, teachers, marks, etc.
+
+What is DBMS?
+•	DBMS (Database Management System) is software used to create, manage, and manipulate databases.
+Examples: MySQL, Oracle, SQL Server.
+
+What is SQL?
+•	SQL (Structured Query Language) is used to communicate with databases.
+•	It helps to:
+a.	Store data
+b.	Retrieve data
+c.	Update data
+d.	Delete data
+Types of Databases
+•	Relational (MySQL, Oracle)
+•	Non-Relational (MongoDB)
+
+SQL Data Types
+•	Data types define what kind of data a column can store.
+
+Numeric Data Types
+•	INT – Whole numbers
+•	FLOAT, DOUBLE – Decimal numbers
+Character / String Data Types
+•	CHAR(n) – Fixed-length text
+•	VARCHAR(n) – Variable-length text
+
+TEXT – Long text
+•	Date & Time Data Types
+•	DATE – YYYY-MM-DD
+•	TIME
+•	DATETIME
+
+SQL Commands Categories
+
+DDL (Data Definition Language)
+Used to define database structure.
+•	CREATE
+•	ALTER
+•	DROP
+•	TRUNCATE
+
+DML (Data Manipulation Language)
+Used to manipulate data.
+•	INSERT
+•	UPDATE
+•	DELETE
+
+DQL (Data Query Language)
+Used to retrieve data.
+•	SELECT
+
+
+DCL (Data Control Language)
+Used to control access.
+•	GRANT
+•	REVOKE
+
+TCL (Transaction Control Language)
+Used to manage transactions.
+•	COMMIT
+•	ROLLBACK
+•	SAVEPOINT
+
+What is a Constraint in MySQL?
+•	A constraint is a rule applied to a table column to control the type of data that can be stored. It helps maintain data integrity and accuracy.
+
+MySQL Constraints
+
+NOT NULL
+	Ensures a column cannot have NULL values.
+		column_name datatype NOT NULL
+
+UNIQUE
+	Ensures all values in a column are different.
+		column_name datatype UNIQUE
+
+PRIMARY KEY
+	Uniquely identifies each record.
+	Combines NOT NULL + UNIQUE.
+		PRIMARY KEY (column_name);
+
+FOREIGN KEY
+	Links one table to another table.
+FOREIGN KEY (column_name) REFERENCES parent_table(column_name)
+
+CHECK
+	Ensures column values satisfy a condition.
+		CHECK (condition)
+
+
+DEFAULT
+	Sets a default value if no value is provided.
+		column_name datatype DEFAULT value
+
+AUTO_INCREMENT
+	Automatically generates a unique number.
+		column_name datatype AUTO_INCREMENT
+
+
+What is an Aggregate Function?
+•	An aggregate function in MySQL performs a calculation on multiple rows    and 	returns a single result.
+•	Used to find total, count, average, minimum, and maximum values.
+
+COUNT()
+	Counts the number of rows.
+		COUNT(expression)
+
+SUM()
+	Calculates the total of a numeric column.
+		SUM(column_name)
+
+AVG()
+	Calculates the average (mean) value.
+		AVG(column_name)
+
+MIN()
+	Finds the smallest value.
+		MIN(column_name)
+MAX()
+	Finds the largest value.
+		MAX(column_name)
+
+
+Why do we use GROUP BY in MySQL?
+•	GROUP BY is used to group similar rows together so that aggregate functions (COUNT, SUM, AVG, MIN, MAX) can be applied to each group instead of the whole table.
+
+What exactly GROUP BY does
+	- MySQL reads the table
+	- Groups rows having the same dept
+	- Applies the aggregate function on each group
+	- Returns one row per group
+
+	SELECT column_name, AGG_FUNCTION(column_name)
+	FROM table_name
+	GROUP BY column_name;
+
+JOIN in MySQL
+•	A JOIN in MySQL is used to combine rows from two or more tables based on a 	related column between them.
+•	We use JOIN when data is stored in different tables and we want to retrieve it 	together.
+
+Types of Joins in MySQL
+•	INNER JOIN
+•	LEFT JOIN
+•	RIGHT JOIN
+•	FULL JOIN
+•	CROSS JOIN
+•	SELF JOIN
+
+1.INNER JOIN
+•	Returns only matching records from both tables.
+Syntax:
+	SELECT columns FROM 
+	table1
+	INNER JOIN 
+	table2
+	ON table1.column = table2.column;
+
+2.LEFT JOIN
+
+Returns:
+•	All records from left table
+•	Matching records from right table
+
+Syntax:
+	SELECT columns
+	FROM table1
+	LEFT JOIN table2
+	ON table1.column = table2.column;
+
+
+3.RIGHT JOIN
+
+Returns:
+•	All records from right table
+•	Matching records from left table
+
+Syntax:
+	SELECT columns
+	FROM table1
+	RIGHT JOIN table2
+	ON table1.column = table2.column;
+
+4.FULL OUTER JOIN
+•	MySQL does NOT support FULL JOIN directly.
+•	We simulate it using UNION.
+
+Returns:
+•	All records from both tables
+•	Matching + Non-matching
+
+Syntax:
+	SELECT columns
+	FROM table1
+	LEFT JOIN table2
+	ON condition
+
+	UNION
+
+	SELECT columns
+	FROM table1
+	RIGHT JOIN table2
+	ON condition;
+
+CROSS JOIN
+🔹 Definition:
+
+Returns Cartesian Product (every row of table1 with every row of table2).
+SELECT c.customer_name, o.product
+FROM Customers c
+CROSS JOIN Orders o;
+
+SELF JOIN
+🔹 Definition:
+
+-- self join - every row on the table join with the table itself, it can be usefun on comparing every row within the table, finding relationship between rows
+
+SELECT e.name AS Employee, m.name AS Manager
+FROM Employees e
+LEFT JOIN Employees m
+ON e.manager_id = m.emp_id;
+
+JOIN Type	Returns
+INNER		Matching rows only
+LEFT		All left + matching right
+RIGHT		All right + matching left
+FULL		All rows from both tables
+CROSS		All combinations
+SELF		Join table with itself
+
+DCL (Data Control Language)
+
+DCL controls access and permissions in a database.
+
+✅ Main DCL Commands
+
+GRANT
+
+REVOKE
+
+🔸 GRANT – Give Permission
+Example Scenario
+
+You want to give a user permission to select data from a table.
+
+GRANT SELECT ON Customers TO user1;
+What Happens Step-by-Step
+
+Database checks if you have admin privilege.
+
+Permission is added in system tables.
+
+user1 can now run:
+
+SELECT * FROM Customers;
+Give Multiple Permissions
+GRANT SELECT, INSERT, UPDATE ON Orders TO user1;
+Give All Permissions
+GRANT ALL PRIVILEGES ON Orders TO user1;
+🔸 REVOKE – Remove Permission
+REVOKE INSERT ON Orders FROM user1;
+
+👉 Now user1 cannot insert data.
+
+🎯 Real-Life Example
+
+Admin → controls database
+Employees → can only read
+Manager → can update
+
+DCL helps maintain security.
+
+DCL (Data Control Language)
+
+DCL controls access and permissions in a database.
+
+✅ Main DCL Commands
+
+GRANT
+
+REVOKE
+
+🔸 GRANT – Give Permission
+Example Scenario
+
+You want to give a user permission to select data from a table.
+
+GRANT SELECT ON Customers TO user1;
+What Happens Step-by-Step
+
+Database checks if you have admin privilege.
+
+Permission is added in system tables.
+
+user1 can now run:
+
+SELECT * FROM Customers;
+Give Multiple Permissions
+GRANT SELECT, INSERT, UPDATE ON Orders TO user1;
+Give All Permissions
+GRANT ALL PRIVILEGES ON Orders TO user1;
+🔸 REVOKE – Remove Permission
+REVOKE INSERT ON Orders FROM user1;
+
+👉 Now user1 cannot insert data.
+
+🎯 Real-Life Example
+
+Admin → controls database
+Employees → can only read
+Manager → can update
+
+DCL helps maintain security.
+
+TCL (Transaction Control Language)
+
+TCL controls transactions (saving or undoing changes).
+
+✅ Main TCL Commands
+
+COMMIT
+
+ROLLBACK
+
+SAVEPOINT
+
+🔸 What is a Transaction?
+
+A transaction is a group of SQL statements executed together.
+
+Example:
+
+Transfer ₹1000 from Account A to Account B
+
+Both debit and credit must happen together.
+
+🔸 COMMIT – Save Changes Permanently
+START TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+UPDATE Accounts
+SET balance = balance + 1000
+WHERE account_id = 2;
+
+COMMIT;
+Step-by-Step
+
+Transaction starts
+
+Changes made temporarily
+
+COMMIT → permanently saved
+
+🔸 ROLLBACK – Undo Changes
+START TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+ROLLBACK;
+
+👉 All changes are undone.
+
+🔸 SAVEPOINT – Partial Rollback
+START TRANSACTION;
+
+UPDATE Orders SET amount = 500 WHERE order_id = 1;
+
+SAVEPOINT sp1;
+
+UPDATE Orders SET amount = 1000 WHERE order_id = 2;
+
+ROLLBACK TO sp1;
+
+COMMIT;
+
+👉 Second update is undone
+👉 First update is saved
+
+🔥 Important Concept: ACID Properties
+
+Transactions follow ACID:
+
+Property	Meaning
+Atomicity	All or nothing
+Consistency	Data remains valid
+Isolation	Transactions don’t interfere
+Durability	Committed data stays
+
+usecases
+Bank transfer system
+
+E-commerce order placement
+
+Salary processing
+
+What is a Subquery?
+
+A subquery is a query written inside another SQL query.
+
+It is also called:
+
+Inner Query
+
+Nested Query
+
+👉 The inner query executes first
+👉 Its result is used by the outer query
+
+🔹 Basic Structure
+SELECT column_name
+FROM table_name
+WHERE column_name operator (
+    SELECT column_name
+    FROM table_name
+);
+🔹 Types of Subqueries
+
+1️⃣ Single Row Subquery
+2️⃣ Multiple Row Subquery
+3️⃣ Multiple Column Subquery
+4️⃣ Correlated Subquery
+5️⃣ Subquery in SELECT clause
+6️⃣ Subquery in FROM clause
+
+What is a Subquery?
+
+A subquery is a query written inside another SQL query.
+
+It is also called:
+
+Inner Query
+
+Nested Query
+
+👉 The inner query executes first
+👉 Its result is used by the outer query
+
+🔹 Basic Structure
+SELECT column_name
+FROM table_name
+WHERE column_name operator (
+    SELECT column_name
+    FROM table_name
+);
+🔹 Types of Subqueries
+
+1️⃣ Single Row Subquery
+2️⃣ Multiple Row Subquery
+3️⃣ Multiple Column Subquery
+4️⃣ Correlated Subquery
+5️⃣ Subquery in SELECT clause
+6️⃣ Subquery in FROM clause
+
+1️⃣ Single Row Subquery
+
+Returns only one value.
+
+Example:
+
+Find customer who made the highest purchase.
+
+SELECT customer_id, amount
+FROM Orders
+WHERE amount = (
+    SELECT MAX(amount)
+    FROM Orders
+);
+
+2.Multiple Row Subquery
+
+Returns multiple values.
+
+Use operators:
+
+IN
+
+ANY
+
+ALL
+
+3️⃣ Subquery in SELECT Clause
+Example:
+
+Show customer name and total orders count.
+
+SELECT customer_name,
+       (SELECT COUNT(*)
+        FROM Orders o
+        WHERE o.customer_id = c.customer_id) AS total_orders
+FROM Customers c;
+
+👉 Runs subquery for each customer.
+
+4️⃣ Subquery in FROM Clause (Derived Table)
+Example:
+
+Find highest total purchasing customer.
+
+SELECT customer_id, total_amount
+FROM (
+    SELECT customer_id, SUM(amount) AS total_amount
+    FROM Orders
+    GROUP BY customer_id
+) AS temp
+ORDER BY total_amount DESC
+LIMIT 1;
+
+👉 Inner query acts like temporary table.
+
+5️⃣ Correlated Subquery (Important for Interviews 🔥)
+
+A correlated subquery depends on outer query.
+
+It runs once for each row.
+
+🔹 Subquery vs JOIN (Interview Question)
+Subquery	JOIN
+Easier to write	Faster in many cases
+Can be slower	Optimized better
+Good for conditions	Good for combining tables
+🔥 When to Use Subqueries
+
+Use when:
+
+Comparing with aggregate value (MAX, AVG)
+
+Checking existence (EXISTS)
+
+Filtering based on another query result
+
+🧠 Execution Order
+
+Subquery executes first
+
+Result passed to outer query
+
+Final output generated
+
+🔹 What is an Index in SQL?
+
+An Index is a database object that improves the speed of data retrieval.
+
+👉 It works like an index in a book
+Instead of scanning the whole table, database directly finds data.
+
+With Index
+
+If emp_id has an index:
+
+Database uses B-Tree structure
+It directly jumps to the required location.
+
+Much faster 🚀
+
+🔹 Types of Indexes
+1️⃣ Primary Index
+
+Created automatically when you define PRIMARY KEY.
+
+Example from your table:
+
+emp_id INT PRIMARY KEY
+
+👉 Automatically indexed
+👉 Unique
+👉 Cannot be NULL
+
+2️⃣ Unique Index
+
+Prevents duplicate values.
+
+CREATE UNIQUE INDEX idx_emp_name
+ON Employeedata(emp_name);
+
+Now duplicate names not allowed.
+
+3️⃣ Single Column Index
+CREATE INDEX idx_salary
+ON Employeedata(salary);
+
+Improves queries like:
+
+SELECT * FROM Employeedata WHERE salary > 50000;
+4️⃣ Composite (Multi-column) Index
+CREATE INDEX idx_dept_salary
+ON Employeedata(dept_id, salary);
+
+5️⃣ Clustered Index
+
+Physically sorts data
+
+Only ONE per table
+
+Primary key usually clustered
+
+6️⃣ Non-Clustered Index
+
+Separate structure
+
+Points to actual data
+
+Multiple allowed
+
+When Should You Use Index?
+
+Use index when:
+
+✔ Column frequently used in WHERE
+✔ Used in JOIN condition
+✔ Used in ORDER BY
+✔ Used in GROUP BY
+usually structured in BTREE (Balanced tree)
+
+we can create index, show and drop
+
+Feature			Index   
+Purpose			Improve read performance
+Structure		B-Tree
+Types			Primary, Unique, Composite
+Downside		Slower writes
+Best Use		WHERE, JOIN, ORDER BY
+
+What is a Stored Procedure?
+
+A Stored Procedure is a precompiled collection of SQL statements stored inside the database.
+
+👉 You write once
+👉 Store in DB
+👉 Execute many times
+
+🔹 Why Use Stored Procedures?
+
+✔ Reusability
+✔ Better performance (precompiled)
+✔ Security (restrict direct table access)
+✔ Business logic inside database
+
+🔹 Basic Syntax (MySQL)
+DELIMITER //
+
+CREATE PROCEDURE procedure_name()
+BEGIN
+    SQL statements;
+END //
+
+DELIMITER ;
+🔹 Example 1: Simple Stored Procedure
+
+Get all employees.
+
+DELIMITER //
+
+CREATE PROCEDURE GetAllEmployees()
+BEGIN
+    SELECT * FROM Employeedata;
+END //
+
+DELIMITER ;
+Execute:
+CALL GetAllEmployees();
+
+🔹 Procedure With Parameters
+Example 2: Get employees by department
+DELIMITER //
+
+CREATE PROCEDURE GetEmployeesByDept(IN deptId INT)
+BEGIN
+    SELECT * 
+    FROM Employeedata
+    WHERE dept_id = deptId;
+END //
+
+DELIMITER ;
+Execute:
+CALL GetEmployeesByDept(3);
+🔹 Parameter Types
+Type	Meaning
+IN	Input only
+OUT	Output only
+INOUT	Both input and output
+
+🔹 Control Statements Inside Procedure
+
+You can use:
+
+IF
+
+LOOP
+
+WHILE
+
+CASE
+
+🔹 What is a Function?
+
+A Function:
+
+✔ Must return a value
+✔ Can be used inside SELECT
+✔ Cannot modify tables (generally)
+
+🔹 Stored Function Syntax
+DELIMITER //
+
+CREATE FUNCTION function_name(parameters)
+RETURNS datatype
+DETERMINISTIC
+BEGIN
+    RETURN value;
+END //
+
+DELIMITER ;
+🔹 Example 1: Function to Get Annual Salary
+DELIMITER //
+
+CREATE FUNCTION GetAnnualSalary(monthlySalary INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN monthlySalary * 12;
+END //
+
+DELIMITER ;
+
+Use:
+SELECT emp_name,
+       salary,
+       GetAnnualSalary(salary) AS annual_salary
+FROM Employeedata;
+
+🔥 Difference Between Procedure and Function
+Feature			Procedure		Function
+Returns value		Optional		Must return
+Used in SELECT		❌ No			✅ Yes
+Can modify tables	✅ Yes			❌ Limited
+Call method		CALL			Direct usage
+Output parameters	Yes			No
+
+🔥 Interview Favorite Question
+Q: When to use Function vs Procedure?
+
+Use Function:
+
+When returning a single value
+
+Used inside SELECT
+
+Use Procedure:
+
+When performing multiple operations
+
+When modifying data
+
+Business logic operations

@@ -1,0 +1,388 @@
+/*QUERIES*/
+
+-- Create Employee table
+CREATE TABLE Employee (
+    id INT,
+    name varchar(255),
+    salary DECIMAL,
+    city VARCHAR(50)
+);
+drop table employee;
+
+
+select * from employee;
+-- Insert 15 records
+INSERT INTO Employee (id, name, salary, city) VALUES
+(1, 'Alice', 45000, 'New York'),
+(2, 'Bob', 48000, 'New York'),
+(3, 'Charlie', 50000, 'New York'),
+
+(4, 'David', 52000, 'Chicago'),
+(5, 'Eva', 54000, 'Chicago'),
+(6, 'Frank', 56000, 'Chicago'),
+
+(7, 'Grace', 60000, 'Los Angeles'),
+(8, 'Henry', 62000, 'Los Angeles'),
+(9, 'Irene', 61000, 'Los Angeles'),
+(10, 'Jack', 63000, 'Los Angeles'),
+
+(11, 'Karen', 58000, 'Houston'),
+(12, 'Leo', 59000, 'Houston'),
+(13, 'Mona', 60000, 'Houston'),
+
+(14, 'Nina', 65000, 'Seattle'),
+(15, 'Oscar', 67000, 'Seattle');
+
+select name from employee where city="New York";
+select * from employee where salary>50000 or city="Seattle";
+
+Database & Table Operations (DDL)
+
+CREATE Database
+	Creates a new database.
+		CREATE DATABASE db_name;
+
+CREATE Table
+	Creates a new table inside a database.
+	CREATE TABLE table_name ( 
+		column_name1 datatype constraint,
+		column_name2 datatype constraint,
+		);
+
+
+ALTER Table
+	Used to modify a table structure.
+		ADD Column 		
+	ALTER TABLE table_name  ADD COLUMN column_name datatype; 
+
+		Drop column 
+			ALTER TABLE table_name  
+DROP COLUMN column_name;
+ 
+		RENAME Table
+			ALTER TABLE table_name 
+			RENAME TO new_table_name;
+
+		CHANGE Column (rename)
+			ALTER TABLE table_name 
+			CHANGE COLUMN old_name  new_name  new_datatype; 
+
+		MODIFY Column (modify datatype/ constraint)
+			ALTER TABLE table_name 
+			MODIFY col_name new_datatype new_constraint; 
+
+		Truncate (to delete table's data)
+			TRUNCATE TABLE table_name 
+	
+DROP
+	Deletes database or table permanently.
+		Drop a Table
+			DROP TABLE table_name;
+		Drop a Database
+			DROP DATABASE database_name;
+
+
+TRUNCATE
+	Deletes all rows but keeps table structure.
+	TRUNCATE table
+		TRUNCATE TABLE table_name;
+
+Data Manipulation (DML)
+INSERT
+	Adds new data into table.
+		INSERT INTO table_name(colname1, colname2);
+		VALUES (col1_v1, col2_v1), 
+		(col1_v2, col2_v2);
+
+UPDATE
+	Modifies existing data.
+
+	UPDATE table_name
+	SET column1 = value1,
+    	column2 = value2
+	WHERE condition;
+
+DELETE
+	Removes records from table.
+
+	DELETE  FROM  table_name
+	WHERE  condition;
+
+
+SELECT Query
+
+SELECT
+	 Used to fetch data.
+		SELECT * FROM tablename;
+
+WHERE Clause
+	Used to apply conditions.
+		SELECT * FROM tablename WHERE condition;
+
+DISTINCT
+	Removes duplicate values.
+		SELECT DISTINCT column_name FROM table_name;
+
+
+ORDER BY
+	Sorts result (ASC / DESC).
+		SELECT column_name(s) FROM table_name
+		ORDER BY column_name ASC|DESC;
+
+
+LIMIT
+	Limits number of records.
+		SELECT column_name(s) FROM table_name LIMIT number;
+
+What is a Constraint in MySQL?
+•	A constraint is a rule applied to a table column to control the type of data that can be stored. It helps maintain data integrity and accuracy.
+
+MySQL Constraints
+
+NOT NULL
+	Ensures a column cannot have NULL values.
+		column_name datatype NOT NULL
+
+UNIQUE
+	Ensures all values in a column are different.
+		column_name datatype UNIQUE
+
+PRIMARY KEY
+	Uniquely identifies each record.
+	Combines NOT NULL + UNIQUE.
+		PRIMARY KEY (column_name);
+
+FOREIGN KEY
+	Links one table to another table.
+FOREIGN KEY (column_name) REFERENCES parent_table(column_name)
+
+CHECK
+	Ensures column values satisfy a condition.
+		CHECK (condition)
+
+
+DEFAULT
+	Sets a default value if no value is provided.
+		column_name datatype DEFAULT value
+
+AUTO_INCREMENT
+	Automatically generates a unique number.
+		column_name datatype AUTO_INCREMENT
+
+use java60to62batch;
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT,
+    age INT
+);
+
+INSERT INTO employees VALUES (1, 'Amit', 'IT', 60000, 28);
+INSERT INTO employees VALUES (2, 'Ravi', 'IT', 55000, 32);
+INSERT INTO employees VALUES (3, 'Priya', 'HR', 40000, 26);
+INSERT INTO employees VALUES (4, 'Neha', 'HR', 42000, 30);
+INSERT INTO employees VALUES (5, 'Arjun', 'Finance', 70000, 35);
+INSERT INTO employees VALUES (6, 'Kiran', 'Finance', 72000, 40);
+INSERT INTO employees VALUES (7, 'Suman', 'IT', 50000, 29);
+INSERT INTO employees VALUES (8, 'Rahul', 'Sales', 45000, 31);
+INSERT INTO employees VALUES (9, 'Anita', 'Sales', 48000, 27);
+INSERT INTO employees VALUES (10, 'Vijay', 'IT', 65000, 45);
+
+select * from employees;
+
+select count(*) from employees;
+select max(salary) from employees;
+select min(salary) from employees;
+select avg(salary) from employees;
+
+select * from employees;
+
+select department,count(department) from 
+employees group by department;
+
+-- 1. Count total employees
+select count(*) as totalemployees from employees;
+
+-- 2. Total salary of all employees
+select sum(salary) from employees;
+
+-- 3. Average salary
+select avg(salary) as avg_salary from employees;
+
+-- 5.Number of employees in each department
+select count(*) from employees group by department;
+
+-- 6. Average salary per department
+select department,avg(salary) from employees group by department;
+
+-- 7. Total salary per department
+select department,sum(salary) from employees group by department;
+
+
+-- Aggregate with HAVING
+select department ,count(emp_id) from employees 
+group by department having count(emp_id)>2;
+
+-- 8. Departments with average salary > 50,000
+
+select department,avg(salary) from employees
+group by department having avg(salary)>50000;
+
+use java60to62batch;
+
+-- not null 
+CREATE TABLE employees (
+    emp_id INT,
+    emp_name VARCHAR(50) NOT NULL
+);
+select * from employees;
+
+INSERT INTO employees VALUES (1, 'Rahul');
+INSERT INTO employees VALUES (2, NULL);
+
+-- UNIQUE
+CREATE TABLE users (
+    user_id INT,
+    email VARCHAR(100) UNIQUE
+);
+select * from users;
+INSERT INTO users VALUES (1, 'a@gmail.com');
+INSERT INTO users VALUES (2, 'b@gmail.com');
+
+INSERT INTO users VALUES (3, 'a@gmail.com');
+
+
+-- PRIMARY KEY
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(50)
+);
+INSERT INTO students VALUES (101, 'Amit');
+select * from students;
+
+-- Invalid INSERT (duplicate key)
+INSERT INTO students VALUES (101, 'Ravi');
+
+-- Invalid INSERT (NULL key)
+INSERT INTO students VALUES (NULL, 'John');
+
+-- FOREIGN KEY
+-- Parent Table
+
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY
+);
+
+INSERT INTO departments VALUES (10);
+-- Child Table
+
+CREATE TABLE employees (
+    emp_id INT,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
+);
+
+-- Valid INSERT
+INSERT INTO employees VALUES (1, 10);
+select * from employees;
+
+-- Invalid INSERT
+INSERT INTO employees VALUES (2, 20);
+
+-- CHECK
+CREATE TABLE voters (
+    voter_id INT,
+    age INT CHECK (age >= 18)
+);
+
+-- Valid INSERT
+INSERT INTO voters VALUES (1, 25);
+select * from voters;
+
+-- Invalid INSERT
+INSERT INTO voters VALUES (2, 16);
+
+-- DEFAULT
+
+CREATE TABLE orders (
+    order_id INT,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert default record (auto timestamp)
+INSERT INTO orders (order_id)VALUES (2);
+select * from orders;
+
+-- Insert custom record (manual date & time)
+INSERT INTO orders (order_id, order_date) 
+VALUES (3, '2024-01-01 09:00:00');
+
+-- AUTO_INCREMENT
+
+CREATE TABLE products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    product_name VARCHAR(50)
+);
+select * from products;
+-- INSERT (no ID needed)
+INSERT INTO products (product_name) VALUES ('Laptop');
+INSERT INTO products (product_name) VALUES ('Mobile');
+
+
+Create Table
+CREATE TABLE orders (
+    order_id INT,
+    customer_name VARCHAR(50),
+    product_category VARCHAR(50),
+    product_name VARCHAR(50),
+    quantity INT,
+    price INT,
+    order_date DATE,
+    city VARCHAR(50)
+);
+
+Insert Records
+INSERT INTO orders VALUES
+(1, 'Amit', 'Electronics', 'Mobile', 2, 15000, '2024-01-10', 'Delhi'),
+(2, 'Ravi', 'Electronics', 'Laptop', 1, 55000, '2024-01-12', 'Mumbai'),
+(3, 'Neha', 'Furniture', 'Chair', 4, 3000, '2024-01-15', 'Pune'),
+(4, 'Priya', 'Furniture', 'Table', 1, 12000, '2024-01-18', 'Delhi'),
+(5, 'Karan', 'Clothing', 'Jeans', 3, 2000, '2024-01-20', 'Mumbai'),
+(6, 'Sneha', 'Clothing', 'Jacket', 2, 4000, '2024-01-22', 'Delhi'),
+(7, 'Arjun', 'Electronics', 'Headphones', 5, 1500, '2024-01-25', 'Pune'),
+(8, 'Meena', 'Clothing', 'T-Shirt', 6, 800, '2024-01-26', 'Mumbai'),
+(9, 'Suresh', 'Furniture', 'Sofa', 1, 45000, '2024-01-27', 'Delhi'),
+(10, 'Anita', 'Electronics', 'Tablet', 2, 22000, '2024-01-28', 'Mumbai'),
+(11, 'Rahul', 'Clothing', 'Shirt', 4, 1500, '2024-01-29', 'Delhi'),
+(12, 'Pooja', 'Furniture', 'Bed', 1, 50000, '2024-01-30', 'Pune'),
+(13, 'Vikas', 'Electronics', 'Camera', 1, 40000, '2024-02-01', 'Mumbai'),
+(14, 'Nikhil', 'Clothing', 'Shoes', 2, 3500, '2024-02-02', 'Pune'),
+(15, 'Kavita', 'Furniture', 'Cupboard', 1, 30000, '2024-02-03', 'Delhi');
+
+
+(GROUP BY + HAVING + Aggregates ONLY)
+
+1️.Find total quantity sold for each product category
+2️.Find average price of products in each category
+3️.Find maximum price in each product category
+4️.Find total sales amount (quantity * price) for each city
+5️.Find cities where total sales exceed 1,00,000
+6️.Count number of orders per product category
+7️.Find categories having more than 4 orders
+8️.Find minimum price of products in each category
+9️.Find customers who placed more than 1 order
+
+(GROUP BY customer_name)
+
+10.Find average quantity ordered per category
+11.Find categories where average price is greater than 10,000
+1️2.Find cities where maximum product price is above 40,000
+1️3.Find total quantity sold per product name
+1️4.Find product categories where minimum price is less than 2,000
+1️5.Find cities having more than 3 orders
+1️6.Find total revenue per product category
+1️7.Find categories where total quantity sold is greater than 5
+1️8.Find average sales amount per city
+1️9.Find customers whose total purchase amount exceeds 50,000
+2️0.Find product categories having total revenue between 50,000 and 2,00,000
