@@ -1,0 +1,73 @@
+// JDBC Connection
+
+package com.myapp;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class JDBCConnection {
+
+	public 	static void main(String[] args) {
+		String url = "jdbc:mysql://localhost:3306/jdbc";
+		String user = "root";
+		String password = "admin";
+
+		try {
+			Connection connection=	DriverManager.getConnection(url,user,password);
+			Statement statement=	connection.createStatement();
+
+			//select all rec
+
+			//			String q="select * from employees";
+			//			ResultSet rs=statement.executeQuery(q);
+			//
+			//			while(rs.next()) {
+			//				int id= rs.getInt("emp_id");
+			//				String name=rs.getString("emp_name");
+			//				String department=rs.getString("department");
+			//				
+			//				System.out.println(id+" "+name+" "+department);
+			//}
+
+			//insert 
+			//			String iq="insert into employees(emp_id,emp_name,department) values (?,?,?)";
+			//			PreparedStatement ps=connection.prepareStatement(iq);
+			//
+			//			ps.setInt(1, 11);
+			//			ps.setString(2,"binu");
+			//			ps.setString(3,"networking");
+			//
+			//			int row=ps.executeUpdate();
+			//
+			//			System.out.println("inserted no of rows :"+row);
+
+
+			//update 
+//			String uq="update employees set department = ? where emp_id =?";
+//			PreparedStatement upadte=connection.prepareStatement(uq);
+//
+//			upadte.setString(1,"HR");
+//			upadte.setInt(2,11);
+//
+//			int rows=upadte.executeUpdate();
+//
+//			System.out.println("updated rows "+rows);
+
+			//delete
+			String dq="delete from employees where emp_id=?";
+			PreparedStatement pd=connection.prepareStatement(dq);
+			pd.setInt(1,2);
+
+			int d=	pd.executeUpdate();
+			System.out.println("no of deleted rows :"+d);
+
+		}
+		catch (Exception e) {
+			System.out.println(e);
+		}
+	}
+
+}
